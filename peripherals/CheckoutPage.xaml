@@ -1,0 +1,50 @@
+﻿<Page x:Class="peripherals.CheckoutPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Оформление заказа"
+      Background="#ECF0F1">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="Оформление заказа" FontSize="22" FontWeight="Bold"
+                   Foreground="#2C3E50" HorizontalAlignment="Center" Grid.Row="0" Margin="0,0,0,20"/>
+
+        <!-- Адрес доставки -->
+        <StackPanel Grid.Row="1" Orientation="Vertical" Margin="0,10">
+            <TextBlock Text="Адрес доставки:" FontSize="14" Foreground="Black"/>
+            <TextBox x:Name="txtAddress" Width="350" Height="35"
+                     BorderBrush="Gray" FontSize="14" Background="White"
+                     Foreground="Black" Padding="5"/>
+        </StackPanel>
+
+        <!-- Способ оплаты -->
+        <StackPanel Grid.Row="2" Orientation="Vertical" Margin="0,10">
+            <TextBlock Text="Способ оплаты:" FontSize="14" Foreground="Black"/>
+            <ComboBox x:Name="cmbPaymentMethod" Width="350" Height="35"
+                      BorderBrush="Gray" FontSize="14" Foreground="Black"
+                      Background="White" Padding="5">
+                <ComboBoxItem Content="При получении" IsSelected="True"/>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="20">
+            <Button Content="Подтвердить" Click="BtnConfirm_Click" Width="160" Height="40"
+                    Background="#27AE60" Foreground="White" FontSize="14"
+                    BorderThickness="0" Cursor="Hand" Margin="10"/>
+
+            <Button Content="Отмена" Click="BtnCancel_Click" Width="160" Height="40"
+                    Background="#E74C3C" Foreground="White" FontSize="14"
+                    BorderThickness="0" Cursor="Hand" Margin="10"/>
+        </StackPanel>
+    </Grid>
+</Page>

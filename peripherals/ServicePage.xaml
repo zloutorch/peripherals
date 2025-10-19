@@ -1,0 +1,50 @@
+﻿<Page x:Class="peripherals.ServicePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Список товаров" IsVisibleChanged="Page_IsVisibleChanged">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <DataGrid Name="dGridService" IsReadOnly="True" AutoGenerateColumns="False" Grid.Row="0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="150"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="2*"/>
+                <DataGridTextColumn Header="Цена (₽)" Binding="{Binding Price, StringFormat=N2}" Width="100"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding Categories}" Width="100"/>
+                <DataGridTextColumn Header="Остаток" Binding="{Binding StockQuantity}" Width="100"/>
+
+                <DataGridTemplateColumn Header="Фото" Width="130">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Image Height="80" Width="80" VerticalAlignment="Center"
+                                   Source="{Binding Image}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Width="Auto" Header="Действие">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Width="110" Height="40" Content="Редактировать"
+                                    FontFamily="Segoe UI" FontSize="14"
+                                    Padding="5,2" Click="BtnEdit_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Панель управления товарами -->
+        <Grid Grid.Row="1">
+            <Button Content="Добавить" Grid.Row="1" HorizontalAlignment="Left"
+                    Name="btnAdd" Click="BtnAdd_Click" Width="130" Height="40"
+                    Background="#3498DB" Foreground="White" FontSize="14"/>
+            <Button Content="Удалить" Grid.Row="1" HorizontalAlignment="Right"
+                    Name="btnDel" Click="BtnDel_Click" Width="130" Height="40"
+                    Background="#E74C3C" Foreground="White" FontSize="14"/>
+        </Grid>
+    </Grid>
+</Page>
